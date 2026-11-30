@@ -442,6 +442,7 @@ footer .brand img{width:78px;height:62px}
  }
  .mobile-menu-toggle span{display:block;width:17px;height:2px;border-radius:2px;
   background:#70dfff;transition:transform .22s ease,opacity .22s ease}
+ .mobile-menu-toggle:focus-visible,header nav a:focus-visible{outline:2px solid #70dfff;outline-offset:3px}
  header.menu-open .mobile-menu-toggle span:nth-child(1){transform:translateY(6px) rotate(45deg)}
  header.menu-open .mobile-menu-toggle span:nth-child(2){opacity:0}
  header.menu-open .mobile-menu-toggle span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
@@ -973,19 +974,21 @@ footer .brand img{width:78px;height:62px}
  const toggle=document.getElementById('mobile-menu-toggle');
  const nav=document.getElementById('site-navigation');
  if(!header||!toggle||!nav)return;
- const close=()=>{
+ const close=({returnFocus=false}={})=>{
   header.classList.remove('menu-open');
   toggle.setAttribute('aria-expanded','false');
   toggle.setAttribute('aria-label','Open navigation menu');
+  if(returnFocus)toggle.focus();
  };
  toggle.addEventListener('click',()=>{
   const open=!header.classList.contains('menu-open');
   header.classList.toggle('menu-open',open);
   toggle.setAttribute('aria-expanded',String(open));
   toggle.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
+  if(open)nav.querySelector('a')?.focus();
  });
- nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',close));
- document.addEventListener('keydown',event=>{if(event.key==='Escape')close()});
+ nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>close()));
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&header.classList.contains('menu-open'))close({returnFocus:true})});
  document.addEventListener('click',event=>{
   if(!header.contains(event.target))close();
  });
