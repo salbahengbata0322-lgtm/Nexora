@@ -694,7 +694,7 @@ footer .brand img{width:78px;height:62px}
  const messages=[];
  const lead={service:'',requirements:'',full_name:'',email:'',company:''};
  let busy=false,summaryOpen=false,submitted=false;
- const emailPattern=/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+ const emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
  function addMessage(text,who='assistant'){
   const row=document.createElement('div');row.className='orbit-message '+who;
